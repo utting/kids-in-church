@@ -7,5 +7,7 @@ svg{width:100%;height:100%;display:block}
 .pulse{animation:pu 3s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.12)}}
 .float{animation:fl 4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-14px)}}
 .eye{animation:bl 5s infinite}@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.flame{transform-origin:0px 0px;animation:fk .5s ease-in-out infinite alternate}@keyframes fk{to{transform:scale(1.08,.86) skewX(5deg)}}
+.pulse{pointer-events:none}
 </style></head><body><!--SVG-->
-<script src="app.js"></script></body></html>
+<script src="app.js"></script><script src="valley.js"></script></body></html>

@@ -16,13 +16,13 @@ def star(r1,r2,n=5):
     return "M"+"L".join(f"{(r1 if i%2==0 else r2)*math.sin(i*math.pi/n):.1f} {-(r1 if i%2==0 else r2)*math.cos(i*math.pi/n):.1f}" for i in range(2*n))+"Z"
 
 a('<svg id="s" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">')
-a('<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#0b1440"/><stop offset=".75" stop-color="#2b3f86"/><stop offset="1" stop-color="#5a5fa8"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#fff6b0" stop-opacity=".95"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></radialGradient></defs>')
-a('<rect id="bg" x="-900" y="-700" width="3400" height="1400" fill="url(#sky)"/>')
-for i in range(150):
-    a(f'<circle class="tw" cx="{random.uniform(-500,2100):.0f}" cy="{random.uniform(-350,520):.0f}" r="{random.uniform(1.5,4):.1f}" fill="#fff" style="animation-delay:-{random.random()*4:.1f}s"/>')
-a('<path d="M-900 640Q-300 520 220 610T900 570T1600 590T2500 560V900H-900Z" fill="#6b5a7e"/>')
-a('<path d="M-900 690Q0 610 700 660T1600 640T2500 680V1500H-900Z" fill="#b98d5a"/>')
-a('<path d="M-900 800Q200 760 800 810T2500 790V1500H-900Z" fill="#a87c4c"/>')
+a('<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#040820"/><stop offset=".75" stop-color="#111c4a"/><stop offset="1" stop-color="#2b2f60"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#fff6b0" stop-opacity=".95"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></radialGradient></defs>')
+a('<rect id="bg" x="-900" y="-700" width="3400" height="1400" fill="url(#sky)"/><g id="world">')
+for i in range(380):
+    a(f'<circle class="tw" cx="{random.uniform(-3400,2100):.0f}" cy="{random.uniform(-350,520):.0f}" r="{random.uniform(1.5,4):.1f}" fill="#fff" style="animation-delay:-{random.random()*4:.1f}s"/>')
+a('<path d="M-3600 470Q-2900 420 -2450 560T-1650 640T-800 500Q-450 500 -200 590T220 610T900 570T1600 590T2500 560V900H-3600Z" fill="#453a5e"/>')
+a('<path d="M-3600 640Q-2700 600 -2250 690T-1300 690T-550 620T0 660T700 660T1600 640T2500 680V1500H-3600Z" fill="#8a6943"/>')
+a('<path d="M-3600 800Q-2400 760 -1600 815T-500 780T200 775T800 810T2500 790V1500H-3600Z" fill="#775735"/>')
 
 # moon
 a('<g class="t" data-k="moon" transform="translate(1430,120)"><g class="a">'+hit(0,0,170,170)+'<circle r="62" fill="#fdf3c4"/><circle cx="20" cy="-18" r="13" fill="#eadca0"/>'+eye(-22,-4,7)+eye(14,4,7)+'<path d="M-26 24Q-6 42 16 30" stroke="#8a7440" stroke-width="6" fill="none" stroke-linecap="round"/>'+P(-4,34,'yawn','<ellipse rx="19" ry="23" fill="#5c3b2a"/><ellipse cy="10" rx="11" ry="8" fill="#e0607a"/>',True)
@@ -55,13 +55,13 @@ a('<circle cy="-55" r="47" fill="#e8b44a"/>'+face(-48,36,'#f6cba6')+''+P(0,-112,
 def beast(k,x,y,s,body,dark,extra,head,flip=1):
     a(f'<g class="t" data-k="{k}" transform="translate({x},{y}) scale({s*flip},{s})"><g class="a">'+hit(10,-90,250,230))
     a(f'<g transform="translate(-92,-105)"><g class="tail"><path d="M0 0Q-35 30 -25 80" stroke="{dark}" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="-25" cy="82" r="13" fill="#3a2a20"/></g></g>')
-    for lx in (-70,-35,25,55): a(f'<rect x="{lx}" y="-70" width="24" height="72" rx="10" fill="{dark}"/>')
+    for lx in (-70,-35,25,55): a(f'<g transform="translate({lx+12},-65)"><g class="p leg"><rect x="-12" y="-5" width="24" height="72" rx="10" fill="{dark}"/></g></g>')
     a(f'<ellipse cy="-92" rx="100" ry="55" fill="{body}"/>{extra}<g transform="translate(62,-115)"><g class="head">{head}</g></g></g></g>')
 dhead=('<path d="M-25 10L15 -65L60 -40L30 25Z" fill="#9b9ba6"/>'
  '<ellipse cx="45" cy="-55" rx="50" ry="42" fill="#9b9ba6"/><ellipse cx="78" cy="-35" rx="34" ry="28" fill="#e6e1dc"/><circle cx="86" cy="-42" r="5" fill="#4a3b36"/>'
  '<g transform="translate(25,-88)"><g class="ear"><path d="M0 0Q-30 -35 -18 -85Q12 -55 14 -5Z" fill="#9b9ba6"/><path d="M-1 -12Q-18 -35 -13 -65Q3 -42 5 -12Z" fill="#e0b0b0"/></g></g>'
  '<g transform="translate(55,-85)"><g class="ear"><path d="M0 0Q0 -50 30 -82Q40 -40 20 5Z" fill="#9b9ba6"/><path d="M6 -10Q8 -40 24 -62Q28 -35 17 -8Z" fill="#e0b0b0"/></g></g>'+eye(47,-68,8)+'<path d="M64 -20Q78 -12 92 -22" stroke="#4a3b36" stroke-width="4" fill="none"/>')
-beast('donkey',505,690,1.0,'#9b9ba6','#83838f','',dhead)
+beast('donkey',448,690,1.0,'#9b9ba6','#83838f','',dhead)
 chead=('<ellipse cx="20" cy="-30" rx="50" ry="55" fill="#f3ede4"/><path d="M-5 -75Q-35 -95 -28 -120" stroke="#e8d29a" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M45 -75Q75 -95 68 -120" stroke="#e8d29a" stroke-width="14" fill="none" stroke-linecap="round"/>'
  '<g transform="translate(-25,-55)"><g class="ear"><ellipse cx="-20" cy="0" rx="28" ry="14" fill="#8b5a3c"/></g></g><g transform="translate(65,-55)"><g class="ear"><ellipse cx="20" cy="0" rx="28" ry="14" fill="#8b5a3c"/></g></g>'
  '<path d="M30 -82Q75 -70 68 -30Q35 -35 30 -82Z" fill="#8b5a3c"/><ellipse cx="20" cy="2" rx="48" ry="32" fill="#f2b5ac"/><circle cx="4" cy="-2" r="7" fill="#9c5a55"/><circle cx="36" cy="-2" r="7" fill="#9c5a55"/>'+eye(0,-45,8)+eye(42,-45,8)+P(20,20,'tongue','<path d="M0 2C-2 46 42 30 17 -20" stroke="#e0607a" stroke-width="19" fill="none" stroke-linecap="round"/>',True))
@@ -83,9 +83,9 @@ person('joseph',925,762,'#8a5a3c','#c79a5b','#b98059','<path d="M-52 -90Q0 -70 5
 
 # camel
 a('<g class="t" data-k="camel" transform="translate(1440,628)"><g class="a">'+hit(-10,-105,260,250))
-for lx in (-70,-40,30,58): a(f'<rect x="{lx}" y="-70" width="20" height="100" rx="9" fill="#b9853f"/>')
+for lx in (-70,-40,30,58): a(f'<g transform="translate({lx+10},-65)"><g class="p leg"><rect x="-10" y="-5" width="20" height="100" rx="9" fill="#b9853f"/></g></g>')
 a('<path d="M-95 -70Q-95 -125 -55 -125Q-30 -190 5 -125Q40 -175 70 -118Q100 -70 40 -58H-55Q-95 -55 -95 -70Z" fill="#d29d52"/><path d="M-45 -128H45L55 -80H-55Z" fill="#b83b4b"/><path d="M-55 -80H55" stroke="#f2c84b" stroke-width="10"/>')
-a('<g transform="translate(-75,-100)"><g class="head"><path d="M0 0Q-55 -5 -48 -95" stroke="#d29d52" stroke-width="34" fill="none" stroke-linecap="round"/><ellipse cx="-62" cy="-105" rx="42" ry="28" fill="#d29d52"/><ellipse cx="-90" cy="-97" rx="22" ry="19" fill="#e3bb7c"/><path d="M-35 -125l8 -26l12 26z" fill="#b9853f"/>'+eye(-62,-115,7)+shades(-66,-115,.95)+'<g transform="translate(-90,-90)"><g class="jaw"><path d="M-16 0Q0 12 16 0" stroke="#6e4a20" stroke-width="5" fill="none"/></g></g></g></g></g></g>')
+a('<g transform="translate(-75,-100)"><g class="head"><path d="M0 0Q-55 -5 -48 -95" stroke="#d29d52" stroke-width="34" fill="none" stroke-linecap="round"/><ellipse cx="-62" cy="-105" rx="42" ry="28" fill="#d29d52"/><ellipse cx="-90" cy="-97" rx="22" ry="19" fill="#e3bb7c"/><path d="M-35 -125l8 -26l12 26z" fill="#b9853f"/>'+eye(-62,-115,7)+P(-108,-94,'gum','<circle cx="-46" r="48" fill="#ff8fc4" stroke="#d9579a" stroke-width="5"/><path d="M-72 -22Q-60 -36 -42 -36" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>',True)+'<g transform="translate(-90,-90)"><g class="jaw"><path d="M-16 0Q0 12 16 0" stroke="#6e4a20" stroke-width="5" fill="none"/></g></g></g></g></g></g>')
 
 # kings
 def king(k,x,y,robe,skin,gift,beard,extra=''):
@@ -103,18 +103,23 @@ king('king3',1475,785,'#2f8a55','#c68a5e','<rect x="-20" y="-16" width="40" heig
 crook='<path d="M34 120V-60Q34 -90 60 -88Q80 -84 76 -62" stroke="#7a4a22" stroke-width="12" fill="none" stroke-linecap="round"/>'
 person('shepherd',190,765,'#6f8f4e','#fff','#d09a6c','<path d="M-55 -75Q0 -58 55 -75" stroke="#6e4424" stroke-width="13" fill="none"/>',
   (P(0,-40,'hat','<g transform="translate(0,40)"><path d="M-47 0Q-58 -86 0 -86Q58 -86 47 0Z" fill="#e8dcc0"/></g>'),P(0,-40,'hat','<g transform="translate(0,40)"><path d="M-40 -54Q0 -68 40 -54" stroke="#b8503c" stroke-width="11" fill="none"/></g>')+'<ellipse cx="14" cy="-62" rx="9" ry="4" fill="#fff" opacity=".5"/>'),
-  arm=arm(-1,'#6f8f4e','#d09a6c')+arm(1,'#6f8f4e','#d09a6c',crook),s=1.05)
+  arm=arm(-1,'#6f8f4e','#d09a6c')+arm(1,'#6f8f4e','#d09a6c',crook),s=1.05,
+  hairback=P(-28,4,'footL','<ellipse cy="12" rx="23" ry="13" fill="#5a3a22"/>',True)+P(28,4,'footR','<ellipse cy="12" rx="23" ry="13" fill="#5a3a22"/>',True))
 
 def sheep(k,x,y,s,flip=1):
     a(f'<g class="t" data-k="{k}" transform="translate({x},{y}) scale({s*flip},{s})"><g class="a">'+hit(10,-60,200,160))
-    for lx in (-45,-20,15,38): a(f'<rect x="{lx}" y="-35" width="13" height="38" rx="5" fill="#3d332f"/>')
+    a('<g transform="translate(0,3)"><g class="p legs">')
+    for lx in (-45,-20,15,38): a(f'<rect x="{lx}" y="-38" width="13" height="38" rx="5" fill="#3d332f"/>')
+    a('</g></g><g class="p body">')
     a('<ellipse cy="-58" rx="52" ry="32" fill="#f4b9b0"/><path d="M-50 -55H18Q10 -22 -16 -26Q-44 -28 -50 -55Z" fill="#e2455a"/>'+''.join(f'<circle cx="{u}" cy="{v}" r="4" fill="#fff"/>' for u,v in ((-36,-46),(-16,-36),(2,-47),(-18,-50))))
     a('<g transform="translate(0,-60)"><g class="p wool"><g transform="translate(0,60)">')
     for cx,cy,r in ((-45,-55,32),(-20,-75,36),(18,-77,36),(45,-58,32),(20,-42,32),(-18,-42,32),(0,-60,45)): a(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#fbf7ef"/>')
     a('</g></g></g>')
     a('<g transform="translate(48,-70)"><g class="head"><ellipse cx="20" cy="-12" rx="31" ry="36" fill="#4a3d38"/><g transform="translate(-4,-28)"><g class="ear"><ellipse cx="-12" rx="19" ry="10" fill="#4a3d38"/></g></g><g transform="translate(44,-28)"><g class="ear"><ellipse cx="12" rx="19" ry="10" fill="#4a3d38"/></g></g><circle cx="12" cy="-46" r="16" fill="#fbf7ef"/><circle cx="32" cy="-45" r="14" fill="#fbf7ef"/>'
-      '<circle cx="9" cy="-20" r="10" fill="#fff"/><circle cx="33" cy="-20" r="10" fill="#fff"/>'+eye(10,-19,6)+eye(32,-19,6)+'<path d="M11 6Q21 15 31 6" stroke="#f3b9b0" stroke-width="5" fill="none" stroke-linecap="round"/></g></g></g></g>')
+      '<circle cx="9" cy="-20" r="10" fill="#fff"/><circle cx="33" cy="-20" r="10" fill="#fff"/>'+eye(10,-19,6)+eye(32,-19,6)+'<path d="M11 6Q21 15 31 6" stroke="#f3b9b0" stroke-width="5" fill="none" stroke-linecap="round"/></g></g></g></g></g>')
 sheep('sheep1',330,845,1.05)
+fence=P(125,0,'fence','<path d="M-24 4V-72M24 4V-72M-36 -54H36M-36 -28H36" stroke="#c99155" stroke-width="12" stroke-linecap="round"/>',True)
+i=max(j for j,t in enumerate(o) if 'data-k="sheep1"' in t); o[i]=o[i].replace('<g class="a">',fence+'<g class="a">',1)
 sheep('sheep2',115,868,.85)
 
 # manger + baby
@@ -125,6 +130,8 @@ a('<path d="M-108 -72H108L80 -12H-80Z" fill="#a96f3d" stroke="#6e4424" stroke-wi
 for i in range(34):
     x=random.uniform(-100,100)
     a(f'<path d="M{x:.0f} -64l{random.uniform(-20,20):.0f} {random.uniform(-16,14):.0f}" stroke="#f0cb62" stroke-width="5" stroke-linecap="round"/>')
-a('</g></g><g id="fx" pointer-events="none"></g></svg>')
+a('</g></g>')
+exec(open('valley.py').read())
+a('<g id="fx" pointer-events="none"></g></g></svg>')
 svg="".join(o)
 open('assets/index.html','w').write(open('page.html').read().replace('<!--SVG-->',svg))

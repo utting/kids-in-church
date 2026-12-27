@@ -34,11 +34,17 @@ var acts={
  cow:[2600,function(e){k(e,'.tongue',[[0,T(0,0,0,0),1],[.2,T(0,0,0,1.05),1],[.32,T(0,0,25,1.05),1],[.44,T(0,0,-20,1.05),1],[.56,T(0,0,25,1.05),1],[.68,T(0,0,0,1.05),1],[.82,T(0,0,0,0),1],[1,T(0,0,0,0),0]],2600);
   k(e,'.head',[[0,O],[.2,T(0,-8,-14)],[.45,T(0,-8,12)],[.65,T(0,-8,-14)],[.85,T(0,8,0,1.1,.9)],[1,O]],2600);
   k(e,'.tail',[[0,'rotate(0deg)'],[.5,'rotate(130deg)'],[1,'rotate(0deg)']],520,{iterations:5})}],
- /* camel puts on sunglasses and dances */
- camel:[3000,function(e){k(e,'.shades',[[0,T(0,-130,-60),0],[.15,T(0,6),1],[.2,T(),1],[.88,T(),1],[1,T(-90,-60,-90),0]],3000);
-  k(e,':scope > .a',[[0,O],[.2,O],[.3,T(-35,-30,-10)],[.4,T(0,0,0,1.08,.9)],[.5,T(35,-30,10)],[.6,T(0,0,0,1.08,.9)],[.7,T(-35,-30,-10)],[.8,T(0,0,0,1.08,.9)],[.9,T(20,-20,8)],[1,O]],3000);
-  k(e,'.head',[[0,'rotate(0deg)'],[.5,'rotate(-22deg)'],[1,'rotate(12deg)']],300,{iterations:8,delay:500,direction:'alternate'});
-  burst(1440,500,'♪',6,['#fff6a8','#9fe0ff'],60,800)}],
+ /* camel trots off, and comes back with the wise men's presents */
+ camel:[3000,function(e){var f=[],N=30;
+  for(var i=0;i<=N;i++){var t=i/N,x=t<.4?t/.4:t<.55?1:1-(t-.55)/.45,right=t<.48;
+   f.push([t,T(700*x,i%2&&i<N?-14:0,0,right&&i>0?-1:1,1)])}
+  k(e,':scope > .a',f,3000,{easing:'linear'});
+  e.querySelectorAll('.leg').forEach(function(l,i){l.animate([{transform:'rotate(-22deg)'},{transform:'rotate(22deg)'}],{duration:150,iterations:19,delay:(i%2)*150,direction:'alternate'})});
+  setTimeout(returnGifts,3000)}],
+ /* donkey rolls on his back and pedals */
+ donkey:[2800,function(e){k(e,':scope > .a',[[0,O],[.1,T(0,0,0,1.1,.85)],[.25,T(0,-200,90)],[.38,T(0,-160,180)],[.5,T(-22,-160,168)],[.62,T(22,-160,192)],[.74,T(0,-160,180)],[.86,T(0,-220,300)],[.94,T(0,0,360,1.1,.85)],[1,T(0,0,360)]],2800);
+  e.querySelectorAll('.leg').forEach(function(l,i){l.animate([{transform:'rotate(-45deg)'},{transform:'rotate(45deg)'}],{duration:170,delay:600+(i%2)*170,iterations:9,direction:'alternate'})});
+  k(e,'.ear',[[0,'rotate(0deg)'],[.5,'rotate(-35deg)'],[1,'rotate(0deg)']],400,{iterations:6})}],
  /* Mary plays peekaboo */
  mary:[2800,function(e){var up=function(side){var on=T(0,0,-side*171),off=T(0,0,-side*105);var a=e.querySelectorAll('.arm')[side<0?0:1];
    a.animate([[0,O],[.14,on],[.36,on],[.45,off],[.55,off],[.64,on],[.74,on],[.82,off],[.93,off],[1,O]].map(function(f){return{offset:f[0],transform:f[1]}}),{duration:2800,easing:'ease-in-out'})};up(-1);up(1);
@@ -63,37 +69,42 @@ var acts={
   k(e,':scope > .a',[[0,O],[.12,T(0,0,0,1.08,.9)],[.3,T(0,-60)],[.42,O],[.55,T(0,-45)],[.68,O],[1,O]],2600);
   k(e,'.eye',[[0,'scale(1)'],[.2,'scale(1.8)'],[.75,'scale(1.8)'],[1,'scale(1)']],2600);
   var a=e.querySelectorAll('.arm')[0];a.animate([{transform:O},{transform:T(0,0,130)},{transform:T(0,0,90)},{transform:T(0,0,130)},{transform:O}],{duration:2200})}],
- /* big sheep puffs up like a balloon, then zooms about deflating */
- sheep1:[2700,function(e){k(e,'.wool',[[0,O],[.12,T(0,0,0,1.3)],[.18,T(0,0,0,1.2)],[.3,T(0,0,0,1.65)],[.36,T(0,0,0,1.5)],[.5,T(0,0,0,2.1)],[.82,T(0,0,0,.8)],[.92,T(0,0,0,1.1)],[1,O]],2700);
-  k(e,':scope > .a',[[0,O],[.45,T(0,-20)],[.55,T(100,-260,140)],[.64,T(-90,-300,-100)],[.73,T(120,-170,220)],[.82,T(-40,-90,330)],[.92,T(0,0,360,1.15,.8)],[1,T(0,0,360)]],2700);
-  burst(330,780,'●',9,['#fff'],30,2350)}],
- /* little lamb's wool pops off: spotty underpants */
- sheep2:[2600,function(e){k(e,'.wool',[[0,O],[.08,T(0,0,0,1.1,.85)],[.22,T(0,-170,180)],[.7,T(0,-150,340)],[.86,T(0,6,360,1.15,.85)],[1,T(0,0,360)]],2600);
-  k(e,'.head',[[0,O],[.28,O],[.38,T(0,0,35)],[.5,T(0,0,-25)],[.62,T(0,0,30)],[.75,O],[1,O]],2600);
-  k(e,':scope > .a',[[0,O],[.25,O],[.35,T(-12,0,-6)],[.45,T(12,0,6)],[.55,T(-12,0,-6)],[.65,T(12,0,6)],[.75,O],[1,O]],2600)}],
- /* gold: coins fountain, crown drops over his eyes */
- king1:[2500,function(e){k(e,'.lid',[[0,O],[.12,T(0,-38,-25)],[.6,T(0,-38,-25)],[.72,O],[1,O]],2500);
-  for(var i=0;i<16;i++){var c=mk('circle',{r:13,fill:'#ffd23c',stroke:'#a8780c','stroke-width':4}),x=(Math.random()-.5)*190;
-   fly(1175,690,c,[[0,O,1],[.45,T(x/2,-150-Math.random()*90),1],[1,T(x,70),1]],900,200+i*60)}
-  k(e,'.crown',[[0,O],[.3,O],[.4,T(0,40,8)],[.75,T(0,40,8)],[.85,T(0,-45,-10)],[.94,T(0,4)],[1,O]],2500);
-  k(e,'.head',[[0,O],[.45,T(0,0,-16)],[.55,T(0,0,16)],[.65,T(0,0,-16)],[.75,T(0,0,12)],[1,O]],2500)}],
- /* frankincense: sniff, sniff... ACHOO! */
- king2:[2500,function(e){k(e,'.lid',[[0,O],[.1,T(0,-30)],[.55,T(0,-30)],[.65,T(0,-90,200)],[.85,O],[1,O]],2500);
-  for(var i=0;i<7;i++){var c=mk('circle',{r:18,fill:'#d9c6f2'});fly(1305,720,c,[[0,T(0,0,0,.3),.9],[1,T(30+(Math.random()-.5)*70,-130,0,1.7),0]],800,100+i*110)}
-  k(e,':scope > .a',[[0,O],[.3,T(0,-4,6)],[.45,T(0,-10,12,.97,1.06)],[.52,T(0,0,-26,1.1,.88)],[.62,T(0,-25,-10)],[.75,O],[1,O]],2500);
-  k(e,'.eye',[[0,'scaleY(1)'],[.3,'scaleY(.15)'],[.65,'scaleY(.15)'],[.75,'scaleY(1)'],[1,'scaleY(1)']],2500);
-  k(e,'.crown',[[0,O],[.5,O],[.66,T(-90,-120,-300)],[.82,T(20,-60,-700)],[.92,T(0,6,-720)],[1,T(0,0,-720)]],2500);
-  burst(1305,640,'●',12,['#bfe8ff','#fff'],26,1250)}],
- /* myrrh: a frog jumps out and sits on his head */
- king3:[3000,function(e){k(e,'.lid',[[0,O],[.1,T(0,-34,-30)],[.85,T(0,-34,-30)],[.95,O],[1,O]],3000);
-  k(e,'.frog',[[0,T(0,0,0,.2),0],[.08,T(0,-20,0,.7),1],[.18,T(0,-40),1],[.3,T(70,-240),1],[.4,T(30,-196,0,1.25,.7),1],[.48,T(30,-200),1],[.56,T(30,-235),1],[.64,T(30,-196,0,1.25,.7),1],[.72,T(30,-200),1],[.82,T(-35,-150,-30),1],[.92,T(0,-20,0,.6),1],[1,T(0,0,0,.2),0]],3000);
-  k(e,'.eye',[[0,'scale(1)'],[.3,'scale(1)'],[.42,'scale(1.9)'],[.72,'scale(1.9)'],[.85,'scale(1)'],[1,'scale(1)']],3000);
-  k(e,'.head',[[0,O],[.38,O],[.43,T(0,10)],[.5,T(0,0,-8)],[.62,T(0,0,8)],[.67,T(0,10)],[.75,O],[1,O]],3000)}]
+ /* big sheep: a fence pops up and she leaps over it, there and back */
+ sheep1:[3000,function(e){k(e,'.fence',[[0,T(0,40,0,1,0),1],[.1,T(0,0,0,1,1.15),1],[.14,T(),1],[.88,T(),1],[1,T(0,40,0,1,0),1]],3000);
+  k(e,':scope > .a',[[0,O],[.14,O],[.2,T(-10,0,0,1.1,.85)],[.34,T(115,-175,0)],[.48,T(240,0,8)],[.54,T(240,0,0,1.1,.85)],[.68,T(125,-200,-180)],[.82,T(0,0,-360)],[.88,T(0,0,-360,1.15,.8)],[1,T(0,0,-360)]],3000);
+  k(e,'.legs',[[0,'scaleY(1)'],[.34,'scaleY(.5)'],[.5,'scaleY(1)'],[.68,'scaleY(.5)'],[.84,'scaleY(1)'],[1,'scaleY(1)']],3000)}],
+ /* little lamb grows very long legs */
+ sheep2:[2800,function(e){k(e,'.legs',[[0,'scaleY(1)'],[.2,'scaleY(3.9)'],[.27,'scaleY(3.5)'],[.82,'scaleY(3.5)'],[.9,'scaleY(.5)'],[1,'scaleY(1)']],2800);
+  k(e,'.body',[[0,O],[.2,T(0,-110)],[.27,T(0,-95)],[.82,T(0,-95)],[.9,T(0,18,0,1.15,.85)],[1,O]],2800);
+  k(e,':scope > .a',[[0,O],[.27,O],[.4,T(0,0,-13)],[.54,T(0,0,13)],[.68,T(0,0,-10)],[.8,O],[1,O]],2800);
+  k(e,'.head',[[0,O],[.3,T(0,0,20)],[.5,T(0,0,30)],[.7,T(0,0,20)],[1,O]],2800)}]
 };
-var busy={};
-function touch(n,el){var now=Date.now();if(busy[n]>now)return;busy[n]=now+acts[n][0];/* big movers come to the front, then go back to their own place */
- if(/^(star|angel|donkey|sheep1)$/.test(n)){var mark=document.createComment('');s.insertBefore(mark,el);s.insertBefore(el,fx);setTimeout(function(){s.insertBefore(el,mark);mark.remove()},acts[n][0])}
+var busy={},travelling=false;
+/* ---- the wise men take their presents to the manger ---- */
+var WALKING=4200,GIFTS={king1:720,king2:805,king3:890},given={};
+var layer=mk('g',{'pointer-events':'none'});fx.parentNode.insertBefore(layer,fx);
+function deliver(n){return[WALKING,function(e){
+ var h=e.getAttribute('transform').match(/[-\d.]+/g),gx=GIFTS[n],dx=(gx+55-h[0])/.98,dy=(868-h[1])/.98,f=[],N=40;
+ for(var i=0;i<=N;i++){var t=i/N,u=t<.4?t/.4:t<.6?1:1-(t-.6)/.4,moving=(t<.4||t>.6)&&i>0&&i<N;
+  u=u*u*(3-2*u);
+  f.push([t,T(dx*u,dy*u+(moving&&i%2?-14:0),moving?(i%2?-6:6):(t>.42&&t<.58?-14:0))])}
+ k(e,':scope > .a',f,WALKING,{easing:'linear'});front(e,WALKING);
+ var held=e.querySelector('.gift');
+ k(e,'.gift',[[0,O],[.4,O],[.52,T(-26,54)],[1,T(-26,54)]],WALKING);
+ /* half way: the present stays on the ground and he goes home without it */
+ given[n]={held:held};
+ given[n].timer=setTimeout(function(){var g=mk('g',{transform:'translate('+gx+',850) scale(.98)'});g.appendChild(held.cloneNode(true));layer.appendChild(g);
+  held.setAttribute('visibility','hidden');given[n].placed=g;burst(gx,830,'★',8,['#fff6a8','#ffd23c'],30)},WALKING*.55)}]}
+acts.king1=deliver('king1');acts.king2=deliver('king2');acts.king3=deliver('king3');
+function returnGifts(){Object.keys(given).forEach(function(n){var g=given[n];
+ if(!g.placed||busy[n]>Date.now())return; /* still walking: leave him to it */
+ g.placed.remove();g.held.removeAttribute('visibility');delete given[n];
+ var h=s.querySelector('[data-k='+n+']').getAttribute('transform').match(/[-\d.]+/g);burst(h[0]-30,h[1]-72,'★',10,['#fff6a8','#fff'],34)})}
+function front(el,ms){var p=el.parentNode,mark=document.createComment('');p.insertBefore(mark,el);p.insertBefore(el,fx);setTimeout(function(){p.insertBefore(el,mark);mark.remove()},ms)}
+function touch(n,el){var now=Date.now();if(busy[n]>now||given[n])return; /* a wise man with no present rests */
+ busy[n]=now+acts[n][0];/* big movers come to the front, then go back to their own place */
+ if(/^(star|angel|donkey|sheep1)$/.test(n))front(el,acts[n][0]);
  acts[n][1](el)}
 s.addEventListener('pointerdown',function(ev){ev.preventDefault();var el=ev.target.closest('.t');
- if(el){touch(el.getAttribute('data-k'),el);return}
- var p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(s.getScreenCTM().inverse());burst(p.x,p.y,'★',7,['#fff6a8','#fff','#ffd23c','#9fe0ff'],40)});
+ if(el){if(!travelling)touch(el.getAttribute('data-k'),el);return}
+ var p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(fx.getScreenCTM().inverse());burst(p.x,p.y,'★',7,['#fff6a8','#fff','#ffd23c','#9fe0ff'],40)});
