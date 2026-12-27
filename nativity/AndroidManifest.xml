@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="au.family.nativity" android:versionCode="2" android:versionName="2.0">
+  <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34"/>
+  <application android:label="My Nativity" android:icon="@mipmap/icon" android:hardwareAccelerated="true">
+    <activity android:name=".Main" android:exported="true" android:screenOrientation="sensorLandscape"
+      android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+      android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+  </application>
+</manifest>
